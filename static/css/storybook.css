@@ -1,0 +1,1089 @@
+/* ==========================================================================
+   CHUL BULL — Classic Storybook Design System
+   Palette:
+     Warm cream:    #F8F1E5
+     Sage green:    #A9B99A
+     Antique gold:  #B47B42
+     Dusty rose:    #D99A91
+     Soft sky blue: #8CAFC0
+     Warm brown:    #765D4D
+     White:         #FFFFFF
+   ========================================================================== */
+
+:root {
+  --cream: #F8F1E5;
+  --cream-deep: #EFE3CE;
+  --paper: #FFFDF8;
+  --white: #FFFFFF;
+  --sage: #A9B99A;
+  --sage-soft: #E5ECE0;
+  --gold: #B47B42;
+  --gold-soft: #EFE0C9;
+  --rose: #D99A91;
+  --rose-soft: #F7E6E3;
+  --sky: #8CAFC0;
+  --sky-soft: #E3EEF3;
+  --brown: #765D4D;
+  --ink: #4A382D;
+  --ink-muted: #6B5445;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --border-outer: 2px solid var(--brown);
+  --border-gold: 1.5px solid var(--gold);
+  --shadow-card: 0 6px 0 rgba(118, 93, 77, 0.12), 0 12px 24px rgba(118, 93, 77, 0.08);
+  --shadow-btn: 0 3px 0 var(--brown);
+  --transition-gentle: 220ms ease;
+
+  --font-display: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
+  --font-deco: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-story: 'Merriweather', Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--cream);
+  /* Subtle woven storybook paper grain using tiny radial dots — no heavy gradients */
+  background-image:
+    radial-gradient(rgba(180, 123, 66, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(118, 93, 77, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.large-text {
+  font-size: 1.2rem;
+}
+
+body.large-text .story-text {
+  font-size: 1.35rem;
+}
+
+body.calm-motion *,
+body.calm-motion *::before,
+body.calm-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--white);
+  color: var(--ink);
+  border: var(--border-outer);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+a {
+  color: var(--brown);
+}
+
+.container {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Top Accessibility & Age Ribbon
+   ========================================================================== */
+.utility-ribbon {
+  background-color: var(--cream-deep);
+  border-bottom: 1.5px solid rgba(180, 123, 66, 0.45);
+  padding: 0.5rem 0;
+  font-size: 0.92rem;
+}
+
+.utility-ribbon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.age-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.age-pill-label {
+  font-weight: 700;
+  color: var(--brown);
+  margin-right: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.age-pill {
+  border: 1.5px solid var(--brown);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform var(--transition-gentle), background-color var(--transition-gentle);
+}
+
+.age-pill:hover {
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.age-pill.active {
+  background: var(--sage);
+  color: var(--ink);
+  border-color: var(--brown);
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+
+.utility-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chip-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--gold);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.72rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.chip-control[aria-pressed="true"] {
+  background: var(--sky-soft);
+  border-color: var(--brown);
+}
+
+.lang-select {
+  border: 1.5px solid var(--gold);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Main Storybook Header & Navigation
+   ========================================================================== */
+.site-header {
+  background: var(--paper);
+  border-bottom: 2px solid var(--brown);
+  box-shadow: 0 3px 0 rgba(180, 123, 66, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  box-shadow: inset 0 0 0 2px var(--gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-deco);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.brand-tagline {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.nav-toggle {
+  display: none;
+  border: var(--border-outer);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.93rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  transition: background-color var(--transition-gentle), border-color var(--transition-gentle);
+}
+
+.nav-item:hover {
+  background: var(--cream);
+  border-color: var(--gold);
+}
+
+.nav-item.active {
+  background: var(--gold-soft);
+  border: 1.5px solid var(--brown);
+  box-shadow: inset 0 0 0 1px var(--white);
+}
+
+.star-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: calc(100% + 0.5rem);
+    background: var(--paper);
+    border: var(--border-outer);
+    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   Double-Border Storybook Cards, Picture Frames & Decorative Outlines
+   ========================================================================== */
+.storybook-card {
+  position: relative;
+  background: var(--white);
+  border: var(--border-outer);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Inner antique-gold double border */
+.storybook-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: var(--border-gold);
+  border-radius: calc(var(--radius-lg) - 6px);
+  pointer-events: none;
+}
+
+.storybook-card.paper-tone {
+  background: var(--paper);
+}
+
+.storybook-card.sage-tone {
+  background: var(--sage-soft);
+}
+
+.storybook-card.sky-tone {
+  background: var(--sky-soft);
+}
+
+.storybook-card.rose-tone {
+  background: var(--rose-soft);
+}
+
+.storybook-card.gold-tone {
+  background: var(--gold-soft);
+}
+
+.storybook-card.dashed-inner::before {
+  border-style: dashed;
+}
+
+/* Decorative corner brackets */
+.corner-ornaments {
+  position: relative;
+}
+
+.corner-ornament {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  color: var(--gold);
+  z-index: 2;
+}
+
+.corner-ornament.tl { top: 11px; left: 11px; }
+.corner-ornament.tr { top: 11px; right: 11px; transform: scaleX(-1); }
+.corner-ornament.bl { bottom: 11px; left: 11px; transform: scaleY(-1); }
+.corner-ornament.br { bottom: 11px; right: 11px; transform: scale(-1); }
+
+/* Storybook Picture Frame */
+.picture-frame {
+  position: relative;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-md);
+  padding: 0.65rem;
+  box-shadow: inset 0 0 0 2px var(--gold), 0 4px 0 rgba(118, 93, 77, 0.12);
+  overflow: hidden;
+}
+
+.picture-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-md) - 6px);
+}
+
+/* Ornate Section Headings with Botanical Underline */
+.section-heading-wrap {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--white);
+  border: 1.5px solid var(--gold);
+  padding: 0.2rem 0.78rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.55rem;
+}
+
+.section-heading {
+  font-family: var(--font-deco);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: var(--ink);
+}
+
+.section-subtitle {
+  max-width: 650px;
+  margin: 0.35rem auto 0;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+}
+
+.heading-underline {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.45rem;
+}
+
+/* Botanical Section Divider */
+.botanical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.75rem 0;
+}
+
+.botanical-divider::before,
+.botanical-divider::after {
+  content: "";
+  height: 1.5px;
+  flex: 1;
+  max-width: 240px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--gold) 0 10px,
+    transparent 10px 16px
+  );
+}
+
+/* ==========================================================================
+   Outlined Storybook Buttons
+   ========================================================================== */
+.btn-storybook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brown);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn), inset 0 0 0 1.5px var(--gold);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.btn-storybook:hover {
+  transform: translateY(-2px);
+  background: var(--cream);
+}
+
+.btn-storybook:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brown), inset 0 0 0 1.5px var(--gold);
+}
+
+.btn-storybook.primary {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+.btn-storybook.primary:hover {
+  background: #9bae89;
+}
+
+.btn-storybook.gold {
+  background: var(--gold-soft);
+}
+
+.btn-storybook.rose {
+  background: var(--rose-soft);
+}
+
+.btn-storybook.sky {
+  background: var(--sky-soft);
+}
+
+.btn-storybook.small {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.95rem;
+}
+
+/* ==========================================================================
+   Layout Grids & Home Sections
+   ========================================================================== */
+.main-content {
+  padding: 2rem 0 4rem;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--cream);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.85rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--brown);
+  margin-bottom: 0.85rem;
+}
+
+.welcome-title {
+  font-family: var(--font-deco);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .welcome-grid,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .storybook-card {
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Book-Cover Style Story Cards
+   ========================================================================== */
+.book-cover-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+  border: 2px solid var(--brown);
+  border-left: 12px solid var(--brown);
+  border-radius: 10px 20px 20px 10px;
+  padding: 1.4rem 1.35rem 1.35rem 1.55rem;
+  box-shadow: 0 7px 0 rgba(118, 93, 77, 0.14), inset 0 0 0 2px var(--gold);
+  transition: transform var(--transition-gentle);
+}
+
+.book-cover-card:hover {
+  transform: translateY(-4px);
+}
+
+.book-cover-card.theme-sage { background: var(--sage-soft); }
+.book-cover-card.theme-sky { background: var(--sky-soft); }
+.book-cover-card.theme-rose { background: var(--rose-soft); }
+.book-cover-card.theme-gold { background: var(--gold-soft); }
+
+/* Book spine rib markings */
+.book-cover-card::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22px;
+  bottom: 22px;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--gold) 0 8px,
+    transparent 8px 26px
+  );
+  border-radius: 2px;
+}
+
+.book-ribbon {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--white);
+  border: 1.5px solid var(--gold);
+  color: var(--brown);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+.book-medallion {
+  width: 94px;
+  height: 94px;
+  margin: 0.25rem auto 0.9rem;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--brown);
+  box-shadow: inset 0 0 0 3px var(--gold);
+  display: grid;
+  place-items: center;
+  padding: 0.65rem;
+}
+
+/* ==========================================================================
+   Storybook Open-Book Reader
+   ========================================================================== */
+.storybook-reader-shell {
+  background: var(--cream-deep);
+  border: 2.5px solid var(--brown);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: 0 10px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 3px var(--gold);
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  background: var(--paper);
+  border: 2px solid var(--brown);
+  border-radius: 18px;
+  padding: 1.75rem;
+  position: relative;
+  box-shadow: inset 0 0 0 2px rgba(180, 123, 66, 0.55);
+}
+
+.book-spread::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(180, 123, 66, 0.55) 0 8px,
+    transparent 8px 14px
+  );
+  transform: translateX(-50%);
+}
+
+.book-page-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  animation: pageTurnIn 320ms ease;
+}
+
+@keyframes pageTurnIn {
+  from { opacity: 0.35; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.story-text {
+  font-family: var(--font-story);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--ink);
+  margin: 1rem 0;
+}
+
+.moral-card {
+  background: var(--gold-soft);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  font-family: var(--font-story);
+  font-style: italic;
+  text-align: center;
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+
+@media (max-width: 840px) {
+  .book-spread {
+    grid-template-columns: 1fr;
+  }
+  .book-spread::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Quiz, Mascot Reactions & Interactive Cards
+   ========================================================================== */
+.mascot-bubble {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--paper);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.mascot-avatar-sm {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+}
+
+.quiz-option-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--brown);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 1.5px rgba(180, 123, 66, 0.45);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--cream);
+}
+
+.quiz-option-btn.correct {
+  background: var(--sage-soft);
+  border-color: #4D6B42;
+}
+
+.quiz-option-btn.try-again {
+  background: var(--rose-soft);
+  border-color: var(--gold);
+}
+
+.option-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+
+.feedback-banner {
+  margin-top: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold);
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.feedback-banner.success {
+  background: var(--sage-soft);
+  border-color: var(--brown);
+}
+
+.feedback-banner.encourage {
+  background: var(--rose-soft);
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   Memory Game Cards
+   ========================================================================== */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.memory-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 520px;
+}
+
+@media (max-width: 540px) {
+  .memory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.memory-tile {
+  aspect-ratio: 1 / 1.05;
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-md);
+  background: var(--gold-soft);
+  box-shadow: 0 4px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 2px var(--white);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.memory-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.memory-tile.flipped,
+.memory-tile.matched {
+  background: var(--white);
+  border-color: var(--gold);
+}
+
+.memory-tile.matched {
+  background: var(--sage-soft);
+  border-color: var(--brown);
+}
+
+/* ==========================================================================
+   Star Jar, Badges & Admin Ledger Forms
+   ========================================================================== */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.badge-card {
+  background: var(--white);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.badge-card.locked {
+  opacity: 0.62;
+  background: var(--cream);
+  border-style: dashed;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.field-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink);
+}
+
+.storybook-input,
+.storybook-select,
+.storybook-textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--brown);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.storybook-textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Gentle Starlight Celebration Overlay
+   ========================================================================== */
+.star-burst-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 200;
+  background: var(--paper);
+  border: 2px solid var(--brown);
+  box-shadow: var(--shadow-card), inset 0 0 0 2px var(--gold);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 340px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Classic Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--cream-deep);
+  border-top: 2px solid var(--brown);
+  box-shadow: inset 0 3px 0 rgba(180, 123, 66, 0.35);
+  padding: 2.5rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 840px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.footer-list a {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-list a:hover {
+  text-decoration: underline;
+  color: var(--gold);
+}
+
+.footer-bottom {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1.5px dashed var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}

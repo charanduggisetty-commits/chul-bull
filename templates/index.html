@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUL BULL — Little Minds, Big Dreams!</title>
+  <meta name="description" content="CHUL BULL is a classic storybook-inspired interactive learning universe for children aged 5 to 10." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Fredoka:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/storybook.css" />
+</head>
+<body data-initial-page="{{ initial_page }}" data-story-slug="{{ story_slug }}">
+  <a class="skip-link" href="#main-stage">Skip to learning adventure</a>
+
+  <!-- Age Level, Language & Accessibility Ribbon -->
+  <div class="utility-ribbon" role="region" aria-label="Learning level and accessibility controls">
+    <div class="container utility-ribbon-inner">
+      <div class="age-pills" role="group" aria-label="Age learning level">
+        <span class="age-pill-label">Age Path:</span>
+        <button type="button" class="age-pill" data-age-level="explorers">Little Explorers (5–6)</button>
+        <button type="button" class="age-pill" data-age-level="learners">Curious Learners (7–8)</button>
+        <button type="button" class="age-pill" data-age-level="champions">Young Champions (9–10)</button>
+      </div>
+
+      <div class="utility-controls">
+        <label for="lang-selector" class="age-pill-label" style="margin:0;">Language:</label>
+        <select id="lang-selector" class="lang-select" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        </select>
+
+        <button type="button" id="btn-sound-toggle" class="chip-control" aria-pressed="true">
+          <span aria-hidden="true">🔔</span> <span id="sound-label">Sound On</span>
+        </button>
+
+        <button type="button" id="btn-text-toggle" class="chip-control" aria-pressed="false">
+          <span aria-hidden="true">Aa</span> <span>Large Text</span>
+        </button>
+
+        <button type="button" id="btn-motion-toggle" class="chip-control" aria-pressed="false">
+          <span aria-hidden="true">🍃</span> <span>Calm Motion</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Storybook Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" data-route="home">
+        <div class="brand-logo-box" id="brand-logo-slot"></div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">CHUL BULL</span>
+          <span class="brand-tagline" id="brand-tagline">Little Minds, Big Dreams!</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        ☰ Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/" class="nav-item" data-route="home" data-i18n="nav_home">Home</a>
+        <a href="/stories" class="nav-item" data-route="stories" data-i18n="nav_stories">Story World</a>
+        <a href="/gk" class="nav-item" data-route="gk" data-i18n="nav_gk">GK Corner</a>
+        <a href="/maths" class="nav-item" data-route="maths" data-i18n="nav_maths">Maths Fun</a>
+        <a href="/science" class="nav-item" data-route="science" data-i18n="nav_science">Science Lab</a>
+        <a href="/nature" class="nav-item" data-route="nature" data-i18n="nav_nature">Nature Walk</a>
+        <a href="/games" class="nav-item" data-route="games" data-i18n="nav_games">Brain Games</a>
+        <a href="/dashboard" class="nav-item" data-route="dashboard" data-i18n="nav_dashboard">My Scrapbook</a>
+        <a href="/admin" class="nav-item" data-route="admin" data-i18n="nav_admin">Parents &amp; Teachers</a>
+      </nav>
+
+      <a href="/dashboard" class="star-counter-pill" data-route="dashboard" aria-label="Reward stars earned">
+        <span aria-hidden="true">⭐</span>
+        <span id="header-star-count">15</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Storybook Stage -->
+  <main id="main-stage" class="main-content" tabindex="-1">
+    <div class="container" id="app-view">
+      <div class="storybook-card paper-tone" style="text-align:center; padding: 3rem 1.5rem;">
+        <h1 class="section-heading">Opening the CHUL BULL Storybook...</h1>
+        <p>Preparing Whispering Woods for your adventure.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Gentle Star Celebration Toast -->
+  <div id="star-toast" class="star-burst-toast hidden" role="status" aria-live="polite">
+    <div id="star-toast-icon"></div>
+    <div>
+      <strong id="star-toast-title" style="display:block;">Star Earned!</strong>
+      <span id="star-toast-msg" style="font-size:0.92rem;">Pip is cheering for you!</span>
+    </div>
+  </div>
+
+  <!-- Classic Storybook Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.65rem;">
+            <div class="brand-logo-box" id="footer-logo-slot" style="width:46px; height:46px;"></div>
+            <div>
+              <strong style="font-family:var(--font-deco); font-size:1.25rem;">CHUL BULL</strong>
+              <div style="font-size:0.85rem; color:var(--gold); font-weight:700;">Little Minds, Big Dreams!</div>
+            </div>
+          </div>
+          <p style="font-size:0.93rem; color:var(--ink-muted);">
+            A calm, ad-free, illustrated learning universe crafted for curious readers aged 5–10, parents, and teachers.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.05rem;">Storybook Worlds</h3>
+          <ul class="footer-list">
+            <li><a href="/stories" data-route="stories">Illustrated Story World</a></li>
+            <li><a href="/gk" data-route="gk">General Knowledge Corner</a></li>
+            <li><a href="/maths" data-route="maths">Maths Fun Meadow</a></li>
+            <li><a href="/science" data-route="science">Science Discovery Lab</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.05rem;">Play &amp; Reflect</h3>
+          <ul class="footer-list">
+            <li><a href="/nature" data-route="nature">Nature Exploration</a></li>
+            <li><a href="/games" data-route="games">Brain Games &amp; Memory</a></li>
+            <li><a href="/dashboard" data-route="dashboard">My Adventure Scrapbook</a></li>
+            <li><a href="/admin" data-route="admin">Parent &amp; Teacher Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.05rem;">Child-Safe Promise</h3>
+          <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:0.5rem;">
+            Zero ads, zero external tracking, gentle encouragement, and no unnecessary personal data collection.
+          </p>
+          <span class="book-ribbon">Ages 5–6 • 7–8 • 9–10</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CHUL BULL Classic Learning Library • Crafted with care for young explorers</span>
+        <span>Warm Cream, Sage, Antique Gold &amp; Woodland Friends</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/illustrations.js"></script>
+  <script src="/static/js/i18n_audio.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
