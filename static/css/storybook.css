@@ -1,13 +1,5 @@
 /* ==========================================================================
-   CHUL BULL — Classic Storybook Design System
-   Palette:
-     Warm cream:    #F8F1E5
-     Sage green:    #A9B99A
-     Antique gold:  #B47B42
-     Dusty rose:    #D99A91
-     Soft sky blue: #8CAFC0
-     Warm brown:    #765D4D
-     White:         #FFFFFF
+   CHUL BULL — Colourful Storybook Woodland Design System (Day & Night)
    ========================================================================== */
 
 :root {
@@ -16,32 +8,66 @@
   --paper: #FFFDF8;
   --white: #FFFFFF;
   --sage: #A9B99A;
-  --sage-soft: #E5ECE0;
+  --sage-soft: #DCEBD4;
   --gold: #B47B42;
-  --gold-soft: #EFE0C9;
+  --gold-soft: #F7E5C4;
   --rose: #D99A91;
-  --rose-soft: #F7E6E3;
+  --rose-soft: #F9E0DC;
   --sky: #8CAFC0;
-  --sky-soft: #E3EEF3;
+  --sky-bright: #BFE0EE;
+  --sky-soft: #DFEFF6;
+  --lavender-soft: #EAE3F5;
   --brown: #765D4D;
-  --ink: #4A382D;
-  --ink-muted: #6B5445;
+  --ink: #3E2D23;
+  --ink-muted: #5F4A3C;
 
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
+  --header-sky-top: #B8DFEF;
+  --header-sky-bottom: #8AB9CF;
+  --hill-back: #9DB88C;
+  --hill-front: #82A373;
+
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
 
   --border-outer: 2px solid var(--brown);
   --border-gold: 1.5px solid var(--gold);
   --shadow-card: 0 6px 0 rgba(118, 93, 77, 0.12), 0 12px 24px rgba(118, 93, 77, 0.08);
-  --shadow-btn: 0 3px 0 var(--brown);
+  --shadow-btn: 0 4px 0 var(--brown);
   --transition-gentle: 220ms ease;
 
   --font-display: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
   --font-deco: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
   --font-story: 'Merriweather', Georgia, serif;
+}
+
+/* Night Sky Storybook Theme */
+body.night-mode {
+  --cream: #1D283A;
+  --cream-deep: #151E2D;
+  --paper: #26344B;
+  --white: #2D3C56;
+  --sage: #7DA078;
+  --sage-soft: #263E38;
+  --gold: #E2AE69;
+  --gold-soft: #3D352A;
+  --rose: #D99A91;
+  --rose-soft: #432F39;
+  --sky: #7BA8C4;
+  --sky-bright: #344B6E;
+  --sky-soft: #243850;
+  --lavender-soft: #343353;
+  --brown: #C99D6B;
+  --ink: #FAF3E6;
+  --ink-muted: #DCD0BE;
+
+  --header-sky-top: #1E2E47;
+  --header-sky-bottom: #2C4263;
+  --hill-back: #3B5548;
+  --hill-front: #2D4439;
+  --shadow-card: 0 6px 0 rgba(9, 14, 22, 0.45), 0 12px 26px rgba(9, 14, 22, 0.35);
 }
 
 *, *::before, *::after {
@@ -57,10 +83,9 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--cream);
-  /* Subtle woven storybook paper grain using tiny radial dots — no heavy gradients */
   background-image:
-    radial-gradient(rgba(180, 123, 66, 0.09) 1px, transparent 1px),
-    radial-gradient(rgba(118, 93, 77, 0.05) 1px, transparent 1px);
+    radial-gradient(rgba(180, 123, 66, 0.1) 1px, transparent 1px),
+    radial-gradient(rgba(118, 93, 77, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
   color: var(--ink);
@@ -68,34 +93,33 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 body.large-text {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
 }
 
-body.large-text .story-text {
+body.large-text .story-text,
+body.large-text .storytime-line {
   font-size: 1.35rem;
 }
 
 body.calm-motion *,
 body.calm-motion *::before,
 body.calm-motion *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
+  animation: none !important;
   transition-duration: 0.01ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* Focus Accessibility */
 :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
@@ -135,17 +159,41 @@ a {
 }
 
 .container {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(1200px, calc(100% - 2rem));
   margin: 0 auto;
 }
 
 /* ==========================================================================
-   Top Accessibility & Age Ribbon
+   Playful Cars, Bikes & Toys Background Layer
+   ========================================================================== */
+.toybox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.24;
+}
+
+.toybox-backdrop svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.night-mode .toybox-backdrop {
+  opacity: 0.14;
+}
+
+/* ==========================================================================
+   Top Accessibility, Age & Day/Night Ribbon
    ========================================================================== */
 .utility-ribbon {
+  position: relative;
+  z-index: 2;
   background-color: var(--cream-deep);
   border-bottom: 1.5px solid rgba(180, 123, 66, 0.45);
-  padding: 0.5rem 0;
+  padding: 0.55rem 0;
   font-size: 0.92rem;
 }
 
@@ -165,9 +213,9 @@ a {
 }
 
 .age-pill-label {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--brown);
-  margin-right: 0.25rem;
+  margin-right: 0.2rem;
   font-size: 0.9rem;
 }
 
@@ -177,8 +225,9 @@ a {
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.86rem;
-  padding: 0.3rem 0.78rem;
+  font-size: 0.88rem;
+  min-height: 38px;
+  padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: transform var(--transition-gentle), background-color var(--transition-gentle);
@@ -191,9 +240,9 @@ a {
 
 .age-pill.active {
   background: var(--sage);
-  color: var(--ink);
+  color: #23301D;
   border-color: var(--brown);
-  box-shadow: inset 0 0 0 1.5px var(--white);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
 }
 
 .utility-controls {
@@ -207,14 +256,15 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 38px;
   border: 1.5px solid var(--gold);
   background: var(--white);
   color: var(--ink);
   border-radius: var(--radius-pill);
-  padding: 0.28rem 0.72rem;
+  padding: 0.32rem 0.8rem;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   cursor: pointer;
 }
 
@@ -224,11 +274,12 @@ a {
 }
 
 .lang-select {
+  min-height: 38px;
   border: 1.5px solid var(--gold);
   background: var(--white);
   color: var(--ink);
   border-radius: var(--radius-pill);
-  padding: 0.28rem 0.75rem;
+  padding: 0.3rem 0.78rem;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.86rem;
@@ -236,23 +287,104 @@ a {
 }
 
 /* ==========================================================================
-   Main Storybook Header & Navigation
+   Sky-Blue Storybook Woodland Header, Sun/Moon & Soft Green Hills
    ========================================================================== */
 .site-header {
-  background: var(--paper);
-  border-bottom: 2px solid var(--brown);
-  box-shadow: 0 3px 0 rgba(180, 123, 66, 0.25);
   position: sticky;
   top: 0;
   z-index: 90;
+  background: linear-gradient(180deg, var(--header-sky-top) 0%, var(--header-sky-bottom) 85%);
+  border-bottom: 2.5px solid var(--brown);
+  box-shadow: 0 4px 14px rgba(74, 56, 45, 0.14);
+  overflow: visible;
 }
 
+.woodland-sky-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sky-cloud {
+  position: absolute;
+  top: 6px;
+  opacity: 0.85;
+  animation: cloudDrift 22s ease-in-out infinite alternate;
+}
+
+.cloud-left { left: 14%; }
+.cloud-right { right: 18%; top: 10px; animation-delay: -9s; }
+
+body.night-mode .sky-cloud {
+  opacity: 0.22;
+}
+
+.celestial-sun,
+.celestial-moon {
+  position: absolute;
+  right: max(1rem, 3vw);
+  top: 4px;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.celestial-sun {
+  opacity: 1;
+  animation: sunFloat 6s ease-in-out infinite;
+}
+
+.celestial-moon {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.9);
+}
+
+body.night-mode .celestial-sun {
+  opacity: 0;
+  transform: translateY(10px) scale(0.85);
+}
+
+body.night-mode .celestial-moon {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: sunFloat 7s ease-in-out infinite;
+}
+
+.night-star {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.night-star.delay {
+  animation-delay: 1.3s;
+}
+
+.woodland-hills-edge {
+  position: relative;
+  height: 24px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  margin-top: -4px;
+  z-index: 1;
+}
+
+.woodland-hills-edge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hill-back { fill: var(--hill-back); }
+.hill-front { fill: var(--hill-front); }
+
 .header-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
+  gap: 0.85rem;
+  padding: 0.72rem 0 0.4rem;
 }
 
 .brand-link {
@@ -261,12 +393,21 @@ a {
   gap: 0.75rem;
   text-decoration: none;
   color: var(--ink);
+  background: rgba(255, 253, 248, 0.86);
+  border: 2px solid var(--brown);
+  border-radius: 18px;
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  box-shadow: 0 3px 0 rgba(118, 93, 77, 0.18);
+}
+
+body.night-mode .brand-link {
+  background: rgba(38, 52, 75, 0.92);
 }
 
 .brand-logo-box {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   background: var(--cream);
   border: 2px solid var(--brown);
   box-shadow: inset 0 0 0 2px var(--gold);
@@ -282,7 +423,7 @@ a {
 
 .brand-title {
   font-family: var(--font-deco);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -290,8 +431,8 @@ a {
 }
 
 .brand-tagline {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
   color: var(--gold);
   letter-spacing: 0.02em;
 }
@@ -299,10 +440,11 @@ a {
 .nav-toggle {
   display: none;
   border: var(--border-outer);
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   border-radius: var(--radius-sm);
-  padding: 0.45rem 0.8rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 44px;
   font-family: var(--font-display);
   font-weight: 600;
   cursor: pointer;
@@ -312,47 +454,57 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  gap: 0.3rem;
 }
 
 .nav-item {
   text-decoration: none;
   color: var(--ink);
-  font-weight: 700;
-  font-size: 0.93rem;
-  padding: 0.44rem 0.78rem;
+  background: rgba(255, 253, 248, 0.82);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.42rem 0.72rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid transparent;
-  transition: background-color var(--transition-gentle), border-color var(--transition-gentle);
+  border: 1.5px solid rgba(118, 93, 77, 0.35);
+  transition: background-color var(--transition-gentle), transform var(--transition-gentle), border-color var(--transition-gentle);
+}
+
+body.night-mode .nav-item {
+  background: rgba(38, 52, 75, 0.88);
+  border-color: rgba(226, 174, 105, 0.4);
 }
 
 .nav-item:hover {
-  background: var(--cream);
+  background: var(--paper);
   border-color: var(--gold);
+  transform: translateY(-1px);
 }
 
 .nav-item.active {
   background: var(--gold-soft);
-  border: 1.5px solid var(--brown);
-  box-shadow: inset 0 0 0 1px var(--white);
+  border: 2px solid var(--brown);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
 .star-counter-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--cream);
-  border: 2px solid var(--gold);
+  background: var(--gold-soft);
+  border: 2px solid var(--brown);
   border-radius: var(--radius-pill);
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.9rem;
+  min-height: 42px;
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
   flex-shrink: 0;
+  box-shadow: 0 3px 0 rgba(118, 93, 77, 0.2);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -372,60 +524,79 @@ a {
     padding: 0.85rem;
     flex-direction: column;
     align-items: stretch;
+    z-index: 120;
   }
 
   .main-nav.open {
     display: flex;
   }
+
+  .nav-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
 }
 
 /* ==========================================================================
-   Double-Border Storybook Cards, Picture Frames & Decorative Outlines
+   Gentle Keyframes (Disabled Automatically Under Calm Motion)
+   ========================================================================== */
+@keyframes sunFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-10px); }
+  100% { transform: translateX(18px); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.mascot-animated {
+  animation: mascotBounce 4.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Playful Double-Stitched Toybox Card Outlines & Picture Frames
    ========================================================================== */
 .storybook-card {
   position: relative;
   background: var(--white);
-  border: var(--border-outer);
-  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--brown);
+  border-radius: 26px;
   padding: 1.65rem;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 7px 0 rgba(118, 93, 77, 0.14), 0 14px 28px rgba(118, 93, 77, 0.09);
 }
 
-/* Inner antique-gold double border */
 .storybook-card::before {
   content: "";
   position: absolute;
   inset: 7px;
-  border: var(--border-gold);
-  border-radius: calc(var(--radius-lg) - 6px);
+  border: 2px dashed var(--gold);
+  border-radius: 20px;
   pointer-events: none;
 }
 
-.storybook-card.paper-tone {
-  background: var(--paper);
-}
-
-.storybook-card.sage-tone {
-  background: var(--sage-soft);
-}
-
-.storybook-card.sky-tone {
-  background: var(--sky-soft);
-}
-
-.storybook-card.rose-tone {
-  background: var(--rose-soft);
-}
-
-.storybook-card.gold-tone {
-  background: var(--gold-soft);
-}
+.storybook-card.paper-tone { background: var(--paper); }
+.storybook-card.sage-tone { background: var(--sage-soft); }
+.storybook-card.sky-tone { background: var(--sky-soft); }
+.storybook-card.rose-tone { background: var(--rose-soft); }
+.storybook-card.gold-tone { background: var(--gold-soft); }
+.storybook-card.lavender-tone { background: var(--lavender-soft); }
 
 .storybook-card.dashed-inner::before {
   border-style: dashed;
 }
 
-/* Decorative corner brackets */
 .corner-ornaments {
   position: relative;
 }
@@ -444,7 +615,6 @@ a {
 .corner-ornament.bl { bottom: 11px; left: 11px; transform: scaleY(-1); }
 .corner-ornament.br { bottom: 11px; right: 11px; transform: scale(-1); }
 
-/* Storybook Picture Frame */
 .picture-frame {
   position: relative;
   background: var(--cream);
@@ -462,7 +632,6 @@ a {
   border-radius: calc(var(--radius-md) - 6px);
 }
 
-/* Ornate Section Headings with Botanical Underline */
 .section-heading-wrap {
   text-align: center;
   margin-bottom: 1.75rem;
@@ -476,24 +645,24 @@ a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
-  background: var(--white);
+  background: var(--paper);
   border: 1.5px solid var(--gold);
-  padding: 0.2rem 0.78rem;
+  padding: 0.22rem 0.82rem;
   border-radius: var(--radius-pill);
   margin-bottom: 0.55rem;
 }
 
 .section-heading {
   font-family: var(--font-deco);
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
   color: var(--ink);
 }
 
 .section-subtitle {
-  max-width: 650px;
+  max-width: 660px;
   margin: 0.35rem auto 0;
   color: var(--ink-muted);
-  font-size: 1.02rem;
+  font-size: 1.03rem;
 }
 
 .heading-underline {
@@ -502,13 +671,12 @@ a {
   margin-top: 0.45rem;
 }
 
-/* Botanical Section Divider */
 .botanical-divider {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin: 2.75rem 0;
+  margin: 2.5rem 0;
 }
 
 .botanical-divider::before,
@@ -525,7 +693,7 @@ a {
 }
 
 /* ==========================================================================
-   Outlined Storybook Buttons
+   Large, Child-Friendly Outlined Storybook Buttons
    ========================================================================== */
 .btn-storybook {
   display: inline-flex;
@@ -534,8 +702,9 @@ a {
   gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1rem;
-  padding: 0.68rem 1.35rem;
+  font-size: 1.06rem;
+  min-height: 48px;
+  padding: 0.72rem 1.45rem;
   border-radius: var(--radius-pill);
   border: 2px solid var(--brown);
   background: var(--white);
@@ -546,23 +715,28 @@ a {
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
-.btn-storybook:hover {
+.btn-storybook:hover:not(:disabled) {
   transform: translateY(-2px);
   background: var(--cream);
 }
 
-.btn-storybook:active {
+.btn-storybook:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--brown), inset 0 0 0 1.5px var(--gold);
 }
 
-.btn-storybook.primary {
-  background: var(--sage);
-  color: var(--ink);
+.btn-storybook:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
 }
 
-.btn-storybook.primary:hover {
-  background: #9bae89;
+.btn-storybook.primary {
+  background: var(--sage);
+  color: #212E1B;
+}
+
+.btn-storybook.primary:hover:not(:disabled) {
+  background: #98AD89;
 }
 
 .btn-storybook.gold {
@@ -577,15 +751,22 @@ a {
   background: var(--sky-soft);
 }
 
+.btn-storybook.lavender {
+  background: var(--lavender-soft);
+}
+
 .btn-storybook.small {
-  font-size: 0.9rem;
-  padding: 0.45rem 0.95rem;
+  font-size: 0.94rem;
+  min-height: 42px;
+  padding: 0.48rem 1.05rem;
 }
 
 /* ==========================================================================
    Layout Grids & Home Sections
    ========================================================================== */
 .main-content {
+  position: relative;
+  z-index: 1;
   padding: 2rem 0 4rem;
 }
 
@@ -600,19 +781,19 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: var(--cream);
+  background: var(--paper);
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-pill);
-  padding: 0.28rem 0.85rem;
+  padding: 0.3rem 0.9rem;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--brown);
   margin-bottom: 0.85rem;
 }
 
 .welcome-title {
   font-family: var(--font-deco);
-  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-size: clamp(2rem, 4vw, 2.95rem);
   line-height: 1.15;
   margin-bottom: 0.75rem;
 }
@@ -662,6 +843,9 @@ a {
   .storybook-card {
     padding: 1.25rem;
   }
+  .welcome-actions .btn-storybook {
+    width: 100%;
+  }
 }
 
 /* ==========================================================================
@@ -690,7 +874,6 @@ a {
 .book-cover-card.theme-rose { background: var(--rose-soft); }
 .book-cover-card.theme-gold { background: var(--gold-soft); }
 
-/* Book spine rib markings */
 .book-cover-card::before {
   content: "";
   position: absolute;
@@ -709,27 +892,77 @@ a {
 .book-ribbon {
   display: inline-block;
   align-self: flex-start;
-  background: var(--white);
+  background: var(--paper);
   border: 1.5px solid var(--gold);
   color: var(--brown);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.7rem;
   border-radius: var(--radius-pill);
   margin-bottom: 0.75rem;
 }
 
 .book-medallion {
-  width: 94px;
-  height: 94px;
+  width: 96px;
+  height: 96px;
   margin: 0.25rem auto 0.9rem;
   border-radius: 50%;
-  background: var(--white);
+  background: var(--paper);
   border: 2px solid var(--brown);
   box-shadow: inset 0 0 0 3px var(--gold);
   display: grid;
   place-items: center;
   padding: 0.65rem;
+}
+
+/* ==========================================================================
+   Story Time (Rhymes & Short Stories with Line-by-Line Highlighting)
+   ========================================================================== */
+.storytime-lines {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.15rem 0;
+}
+
+.storytime-line {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-story);
+  font-size: 1.16rem;
+  line-height: 1.7;
+  padding: 0.78rem 1rem 0.78rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  border-left: 5px solid rgba(180, 123, 66, 0.35);
+  background: rgba(255, 253, 248, 0.72);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+body.night-mode .storytime-line {
+  background: rgba(29, 40, 58, 0.65);
+}
+
+.storytime-line:hover {
+  border-color: var(--gold);
+  background: var(--cream);
+}
+
+.storytime-line.is-active {
+  background: var(--gold-soft);
+  border-color: var(--brown);
+  border-left: 6px solid var(--gold);
+  font-weight: 700;
+  transform: translateX(4px);
+  box-shadow: 0 3px 10px rgba(180, 123, 66, 0.22);
+}
+
+.storytime-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 /* ==========================================================================
@@ -799,12 +1032,13 @@ a {
   font-family: var(--font-story);
   font-style: italic;
   text-align: center;
-  box-shadow: inset 0 0 0 2px var(--white);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
 }
 
 @media (max-width: 840px) {
   .book-spread {
     grid-template-columns: 1fr;
+    padding: 1.1rem;
   }
   .book-spread::after {
     display: none;
@@ -839,6 +1073,7 @@ a {
 
 .quiz-option-btn {
   width: 100%;
+  min-height: 54px;
   text-align: left;
   display: flex;
   align-items: center;
@@ -846,10 +1081,10 @@ a {
   padding: 0.9rem 1.15rem;
   border-radius: var(--radius-md);
   border: 2px solid var(--brown);
-  background: var(--white);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.04rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 3px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 1.5px rgba(180, 123, 66, 0.45);
@@ -872,8 +1107,8 @@ a {
 }
 
 .option-letter {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1.5px solid var(--gold);
   background: var(--cream);
@@ -929,7 +1164,7 @@ a {
   border: 2px solid var(--brown);
   border-radius: var(--radius-md);
   background: var(--gold-soft);
-  box-shadow: 0 4px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 2px var(--white);
+  box-shadow: 0 4px 0 rgba(118, 93, 77, 0.16), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -943,7 +1178,7 @@ a {
 
 .memory-tile.flipped,
 .memory-tile.matched {
-  background: var(--white);
+  background: var(--paper);
   border-color: var(--gold);
 }
 
@@ -962,7 +1197,7 @@ a {
 }
 
 .badge-card {
-  background: var(--white);
+  background: var(--paper);
   border: 2px solid var(--brown);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -993,10 +1228,11 @@ a {
 .storybook-select,
 .storybook-textarea {
   width: 100%;
+  min-height: 44px;
   padding: 0.65rem 0.9rem;
   border: 2px solid var(--brown);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -1026,6 +1262,15 @@ a {
   max-width: 340px;
 }
 
+@media (max-width: 520px) {
+  .star-burst-toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.85rem;
+    max-width: none;
+  }
+}
+
 .hidden {
   display: none !important;
 }
@@ -1034,10 +1279,148 @@ a {
    Classic Footer
    ========================================================================== */
 .site-footer {
+  position: relative;
+  z-index: 1;
   background: var(--cream-deep);
   border-top: 2px solid var(--brown);
   box-shadow: inset 0 3px 0 rgba(180, 123, 66, 0.35);
   padding: 2.5rem 0 2rem;
+}
+
+/* ==========================================================================
+   Talking Tom Buddy & Melodious Song Piano
+   ========================================================================== */
+@keyframes tomTalkBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.04); }
+}
+
+.talking-tom-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.talking-tom-avatar {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: var(--sky-soft);
+  border: 3px solid var(--brown);
+  box-shadow: inset 0 0 0 4px var(--gold), 0 6px 0 rgba(118, 93, 77, 0.16);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.talking-tom-avatar:hover {
+  transform: scale(1.04);
+}
+
+.talking-tom-avatar.is-talking {
+  background: var(--gold-soft);
+  animation: tomTalkBounce 420ms ease-in-out infinite;
+}
+
+.piano-keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 560px) {
+  .piano-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.piano-key {
+  min-height: 78px;
+  border: 2px solid var(--brown);
+  border-radius: 12px 12px 18px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--brown), inset 0 0 0 2px var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 0.55rem;
+  transition: transform 100ms ease, background-color 100ms ease;
+}
+
+.piano-key:hover,
+.piano-key.is-lit {
+  background: var(--gold-soft);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--brown), inset 0 0 0 2px var(--gold);
+}
+
+/* ==========================================================================
+   Persistent Floating Talking Tom Cat Dock (Across Entire Interface)
+   ========================================================================== */
+.floating-tom-dock {
+  position: fixed;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 180;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.floating-tom-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--gold-soft);
+  color: var(--ink);
+  border: 2.5px solid var(--brown);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--brown), inset 0 0 0 2px var(--gold);
+  transition: transform 160ms ease;
+}
+
+.floating-tom-launcher:hover {
+  transform: translateY(-2px);
+}
+
+.floating-tom-launcher svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.floating-tom-drawer {
+  width: min(390px, calc(100vw - 2rem));
+  max-height: 78vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2.5px solid var(--brown);
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: 0 10px 28px rgba(74, 56, 45, 0.28), inset 0 0 0 2px var(--gold);
+}
+
+@media (max-width: 520px) {
+  .floating-tom-dock {
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
 }
 
 .footer-grid {
@@ -1086,4 +1469,65 @@ a {
   gap: 0.75rem;
   font-size: 0.9rem;
   color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Two-Way Talking Tom Conversation Bubbles & Combined Sample Hub Pills
+   ========================================================================== */
+.tom-chat-log {
+  width: 100%;
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  text-align: left;
+}
+
+.tom-msg {
+  max-width: 90%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 16px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  border: 1.5px solid var(--brown);
+}
+
+.tom-msg.tom {
+  align-self: flex-start;
+  background: var(--paper);
+  box-shadow: 0 2px 0 rgba(180, 123, 66, 0.28);
+}
+
+.tom-msg.kid {
+  align-self: flex-end;
+  background: var(--sky-soft);
+  font-weight: 700;
+}
+
+.tom-ask-badge {
+  display: block;
+  margin-top: 0.3rem;
+  padding-top: 0.28rem;
+  border-top: 1px dashed var(--gold);
+  color: var(--brown);
+  font-weight: 800;
+}
+
+.sample-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.95rem;
+  background: var(--paper);
+  border: 2px solid var(--brown);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  flex-wrap: wrap;
 }

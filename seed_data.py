@@ -300,7 +300,7 @@ SEED_QUESTIONS = [
     {
         "module": "gk",
         "age_level": "explorers",
-        "prompt": "Which planet in our sky is bright blue and called our home?",
+        "prompt": "Which blue planet in our solar system is our home?",
         "illustration": "earth",
         "options": ["Earth", "Mars", "Saturn"],
         "correct_index": 0,
@@ -479,6 +479,47 @@ SEED_QUESTIONS = [
         "fun_fact": "Add 1 hour to reach 10:15 AM, then 45 minutes to 11:00 AM, plus 5 more minutes = 11:05 AM!",
         "stars_reward": 8
     },
+    # Easy Children's Rhyme & Song Maths Questions
+    {
+        "module": "maths",
+        "age_level": "explorers",
+        "prompt": "🎵 Sing 'Five Little Ducks': 5 ducks went out to play and 1 stayed behind the lily pad. How many ducks came swimming back?",
+        "illustration": "music",
+        "options": ["3 ducks", "4 ducks", "5 ducks"],
+        "correct_index": 1,
+        "fun_fact": "5 − 1 = 4! Singing counting rhymes makes subtraction feel like music!",
+        "stars_reward": 5
+    },
+    {
+        "module": "maths",
+        "age_level": "explorers",
+        "prompt": "🎵 Sing 'One, Two, Buckle My Shoe': If you have 2 toy bikes and each bike has 2 wheels, how many wheels roll altogether?",
+        "illustration": "bike",
+        "options": ["2 wheels", "4 wheels", "6 wheels"],
+        "correct_index": 1,
+        "fun_fact": "2 + 2 = 4 wheels! Two bicycles make four spinning wheels!",
+        "stars_reward": 5
+    },
+    {
+        "module": "maths",
+        "age_level": "learners",
+        "prompt": "🎵 Sing 'The Wheels on the Bus': 1 toy bus has 4 big wheels. How many wheels do 3 toy buses have together?",
+        "illustration": "car",
+        "options": ["8 wheels", "12 wheels", "16 wheels"],
+        "correct_index": 1,
+        "fun_fact": "3 × 4 = 12 wheels going round and round all through the town!",
+        "stars_reward": 6
+    },
+    {
+        "module": "maths",
+        "age_level": "champions",
+        "prompt": "🎵 Sing 'Ten in the Bed': 10 teddy toys are in a cosy row, and half of them hop down to play with blocks. How many remain?",
+        "illustration": "toy_train",
+        "options": ["4 toys", "5 toys", "6 toys"],
+        "correct_index": 1,
+        "fun_fact": "Half of 10 is 10 ÷ 2 = 5! Five teddies stay and five toys go play!",
+        "stars_reward": 6
+    },
 
     # --- SCIENCE DISCOVERY ---
     {
@@ -570,6 +611,47 @@ SEED_QUESTIONS = [
         "correct_index": 0,
         "fun_fact": "Sunlight travels nearly 300,000 kilometres every second and arrives at Earth in about 8 minutes and 20 seconds!",
         "stars_reward": 8
+    },
+    # Easy Children's Rhyme & Song Science Questions
+    {
+        "module": "science",
+        "age_level": "explorers",
+        "prompt": "🎵 Sing 'Rain, Rain, Go Away': Where do cool raindrops fall from in the sky?",
+        "illustration": "water",
+        "options": ["Clouds", "Tree roots", "Bicycles"],
+        "correct_index": 0,
+        "fun_fact": "Tiny water droplets gather into puffy clouds, and when they get heavy they fall as rain!",
+        "stars_reward": 5
+    },
+    {
+        "module": "science",
+        "age_level": "explorers",
+        "prompt": "🎵 Sing 'The Wheels on the Bus': Why are car and bike wheels shaped like round circles?",
+        "illustration": "car",
+        "options": ["So they roll smoothly", "So they taste sweet", "So they glow in the dark"],
+        "correct_index": 0,
+        "fun_fact": "Round wheels have no sharp corners, so they roll smoothly with very little bumpiness!",
+        "stars_reward": 5
+    },
+    {
+        "module": "science",
+        "age_level": "learners",
+        "prompt": "🎵 Sing 'Twinkle, Twinkle, Little Star': Which giant glowing star keeps our daytime sky warm and bright?",
+        "illustration": "stars",
+        "options": ["The Sun", "The Moon", "Mars"],
+        "correct_index": 0,
+        "fun_fact": "The Sun is our closest star—that is why it looks much bigger and brighter than faraway night stars!",
+        "stars_reward": 6
+    },
+    {
+        "module": "science",
+        "age_level": "champions",
+        "prompt": "🎵 Sing 'Row, Row, Row Your Boat': What gentle upward push from water helps a wooden toy boat float instead of sinking?",
+        "illustration": "boat",
+        "options": ["Buoyancy", "Friction", "Static shock"],
+        "correct_index": 0,
+        "fun_fact": "Buoyancy is the upward force water pushes back with—light shapes that push aside plenty of water float happily!",
+        "stars_reward": 6
     },
 
     # --- NATURE EXPLORATION ---
@@ -740,5 +822,261 @@ BADGE_CATALOG = [
         "title": "Golden Dawn Star",
         "description": "Completed today's Daily Learning Challenge!",
         "icon": "star"
+    },
+    {
+        "badge_key": "storytime_listener",
+        "title": "Story Time Dreamer",
+        "description": "Listened to an original rhyme or story in Story Time!",
+        "icon": "music"
     }
 ]
+
+SEED_STORYTIME = [
+    {
+        "slug": "sunbeam-meadow-wake-up",
+        "kind": "rhyme",
+        "title": "Sunbeam Meadow Wake-Up",
+        "subtitle": "An original morning woodland rhyme",
+        "age_level": "explorers",
+        "theme": "gold",
+        "icon": "bear",
+        "lines": [
+            {"text": "Good morning, sun, with golden smile,", "start": 0.0, "end": 2.8},
+            {"text": "Warm the green hills mile by mile.", "start": 2.8, "end": 5.5},
+            {"text": "Pip puts on his cosy scarf,", "start": 5.5, "end": 8.0},
+            {"text": "Clover hops along the path.", "start": 8.0, "end": 10.6},
+            {"text": "Little birds begin to sing,", "start": 10.6, "end": 13.0},
+            {"text": "Joyful dreams the day will bring!", "start": 13.0, "end": 16.0},
+        ],
+    },
+    {
+        "slug": "counting-fireflies-oak",
+        "kind": "rhyme",
+        "title": "Counting Fireflies in the Oak",
+        "subtitle": "A gentle twilight counting rhyme",
+        "age_level": "explorers",
+        "theme": "sky",
+        "icon": "owl",
+        "lines": [
+            {"text": "One little lantern, glowing bright,", "start": 0.0, "end": 2.7},
+            {"text": "Two tiny fireflies dance in flight.", "start": 2.7, "end": 5.6},
+            {"text": "Three silver stars peek through the tree,", "start": 5.6, "end": 8.5},
+            {"text": "Four friendly owls wink down at me.", "start": 8.5, "end": 11.4},
+            {"text": "Five soft whispers fill the breeze,", "start": 11.4, "end": 14.2},
+            {"text": "Safe and snug beneath the leaves.", "start": 14.2, "end": 17.2},
+        ],
+    },
+    {
+        "slug": "willow-creek-boat-song",
+        "kind": "rhyme",
+        "title": "Willow Creek Boat Song",
+        "subtitle": "An original rhyme about teamwork and floating rafts",
+        "age_level": "learners",
+        "theme": "sage",
+        "icon": "boat",
+        "lines": [
+            {"text": "Down by Willow Creek so clear,", "start": 0.0, "end": 2.6},
+            {"text": "Three small friends bring paddles near.", "start": 2.6, "end": 5.3},
+            {"text": "Birch bark light and woven reed,", "start": 5.3, "end": 8.0},
+            {"text": "Teamwork builds the boat we need.", "start": 8.0, "end": 10.8},
+            {"text": "Ripples carry blossoms bright,", "start": 10.8, "end": 13.5},
+            {"text": "Sailing smoothly in the light.", "start": 13.5, "end": 16.5},
+        ],
+    },
+    {
+        "slug": "compass-starlight-rhyme",
+        "kind": "rhyme",
+        "title": "Compass & Starlight Rhyme",
+        "subtitle": "A rhythmic expedition poem for young champions",
+        "age_level": "champions",
+        "theme": "rose",
+        "icon": "compass",
+        "lines": [
+            {"text": "Northward points the steady steel,", "start": 0.0, "end": 2.7},
+            {"text": "Turning doubts to paths made real.", "start": 2.7, "end": 5.5},
+            {"text": "Measure shadows, trace the sky,", "start": 5.5, "end": 8.3},
+            {"text": "Watch the evening stars glide by.", "start": 8.3, "end": 11.1},
+            {"text": "Every map a promise keeps:", "start": 11.1, "end": 13.8},
+            {"text": "Wisdom wakes where wonder sleeps.", "start": 13.8, "end": 16.8},
+        ],
+    },
+    {
+        "slug": "clovers-cozy-tea-party",
+        "kind": "story",
+        "title": "Clover's Cozy Tea Party",
+        "subtitle": "An original short listen-along story",
+        "age_level": "explorers",
+        "theme": "rose",
+        "icon": "leaf",
+        "lines": [
+            {"text": "One breezy afternoon, Clover laid a soft gingham cloth beneath the sage tree.", "start": 0.0, "end": 4.5},
+            {"text": "She poured warm chamomile tea into three tiny acorn cups.", "start": 4.5, "end": 8.5},
+            {"text": "First came Pip the Bear carrying honey-oat biscuits in his basket.", "start": 8.5, "end": 13.0},
+            {"text": "Next fluttered Hootie the Owl with a book of woodland riddles.", "start": 13.0, "end": 17.5},
+            {"text": "They laughed, sipped tea, and waved at the smiling sun above the hills.", "start": 17.5, "end": 22.0},
+        ],
+    },
+    {
+        "slug": "the-moonbeam-lantern",
+        "kind": "story",
+        "title": "The Moonbeam Lantern",
+        "subtitle": "An original calm bedtime story",
+        "age_level": "learners",
+        "theme": "sky",
+        "icon": "star",
+        "lines": [
+            {"text": "When twilight tucked the meadow in velvet blue, a silver moon rose high.", "start": 0.0, "end": 4.6},
+            {"text": "Little Pip hung a brass lantern outside his hollow oak door.", "start": 4.6, "end": 8.8},
+            {"text": "A lost baby hedgehog followed the warm amber glow right to Pip's porch.", "start": 8.8, "end": 13.5},
+            {"text": "Together they followed the lantern beam safely back to Hedgehog Hollow.", "start": 13.5, "end": 18.0},
+            {"text": "From that night on, Pip's lantern shone gently for every woodland friend.", "start": 18.0, "end": 22.5},
+        ],
+    },
+    {
+        "slug": "telugu-pip-golden-acorn",
+        "kind": "telugu_comedy",
+        "language": "te",
+        "title": "పిప్ మరియు బంగారు బాదం (తెలుగు హాస్య కథ)",
+        "subtitle": "సరదా తెలుగు కథ & కామెడీ వాయిస్ క్లిప్స్‌తో!",
+        "age_level": "explorers",
+        "theme": "gold",
+        "icon": "bear",
+        "lines": [
+            {"text": "ఒక అందమైన ఉదయం, చిన్న పిప్ ఎలుగుబంటి ఆకుపచ్చ అడవిలో నడుస్తూ వెళ్ళాడు.", "start": 0.0, "end": 4.2},
+            {"text": "అకస్మాత్తుగా గడ్డిలో మెరిసిపోతున్న ఒక బంగారు బాదం కాయ దొరికింది!", "start": 4.2, "end": 8.2, "reaction_after": "pola_adiripola"},
+            {"text": "అప్పుడే పొదలో నుండి క్లోవర్ కుందేలు ఏడుస్తూ బయటకు వచ్చింది.", "start": 8.2, "end": 12.2},
+            {"text": "పిప్ ఎంతో మర్యాదగా, 'అయ్యో నేస్తమా, ఇదిగో నీ బంగారు బాదం తీసుకో!' అని ఇచ్చేశాడు.", "start": 12.2, "end": 17.0, "reaction_after": "sunnithamaina_bhasha"},
+            {"text": "అంతలో బుల్లి పిచ్చుక ఎగురుతూ వచ్చి 'నాకూ పది లడ్డూలు ఇప్పుడే కావాలి!' అని అరిచింది.", "start": 17.0, "end": 22.0, "reaction_after": "urukamma_dhu"},
+            {"text": "పిప్, క్లోవర్, పిచ్చుక కలిసి వేడి వేడి తేనె బిస్కెట్లు తింటూ హాయిగా నవ్వుకున్నారు!", "start": 22.0, "end": 26.5, "reaction_after": "inkoka_saari_anu"},
+        ],
+    },
+    {
+        "slug": "telugu-hootie-stars",
+        "kind": "telugu_comedy",
+        "language": "te",
+        "title": "హూటీ గుడ్లగూబ కళ్ళద్దాలు (తెలుగు హాస్య కథ)",
+        "subtitle": "నక్షత్రాలను లెక్కపెట్టే హూటీ సరదా వినోద కథ!",
+        "age_level": "learners",
+        "theme": "sky",
+        "icon": "owl",
+        "lines": [
+            {"text": "సాయంత్రం చీకటి పడగానే హూటీ గుడ్లగూబ తన గుండ్రటి కళ్ళద్దాలు పెట్టుకొని చెట్టు కొమ్మపై కూర్చుంది.", "start": 0.0, "end": 4.8},
+            {"text": "'ఒకటి, రెండు, మూడు నక్షత్రాలు!' అని లెక్కపెడుతుండగా, కళ్ళద్దాలు జారి నీటి గుంటలో పడిపోయాయి!", "start": 4.8, "end": 9.8, "reaction_after": "arey_rey_entra_idi"},
+            {"text": "అంతలో మిణుగురు పురుగు ఫ్లిక్కర్ మెరుస్తూ వచ్చి కళ్ళద్దాలను వెలిగించి చూపించింది!", "start": 9.8, "end": 14.5, "reaction_after": "pola_adiripola"},
+            {"text": "హూటీ కళ్ళద్దాలు తుడుచుకొని ఆకాశంలో నక్షత్రాలతో పతంగి చిత్రాన్ని గీసి ఆనందించింది!", "start": 14.5, "end": 19.5, "reaction_after": "inkoka_saari_anu"},
+        ],
+    },
+    {
+        "slug": "telugu-willow-boat",
+        "kind": "telugu_comedy",
+        "language": "te",
+        "title": "విల్లో వాగు కాగితపు పడవ (సరదా కథ)",
+        "subtitle": "స్నేహితుల తెలివితేటలు & నవ్వుల ప్రయాణం!",
+        "age_level": "champions",
+        "theme": "sage",
+        "icon": "boat",
+        "lines": [
+            {"text": "వర్షం తర్వాత విల్లో వాగు నిండా నీళ్ళు గలగలా పారుతున్నాయి.", "start": 0.0, "end": 4.0},
+            {"text": "పిప్, క్లోవర్ కలిసి ఒక పెద్ద కాగితపు పడవను నీటిలో వదిలారు... కానీ అది తడిసి తలకిందులైంది!", "start": 4.0, "end": 9.2, "reaction_after": "arey_rey_entra_idi"},
+            {"text": "చిన్న బర్నబీ ముళ్ళపంది 'ఆగండి! తేలికైన చెట్టు బెరడుతో పడవ కడదాం!' అని సలహా ఇచ్చింది.", "start": 9.2, "end": 14.0, "reaction_after": "sunnithamaina_bhasha"},
+            {"text": "'డోంట్ మెస్ విత్ ది ఫైర్!' అంటూ పిప్ హీరోలా కేక పెట్టి పడవకు ఎర్ర జెండా కట్టాడు!", "start": 14.0, "end": 18.8, "reaction_after": "dont_mess_fire"},
+            {"text": "అందరూ కలిసి పూల పడవను వాగు దాటించారు — అడవి మొత్తం చప్పట్లతో మారుమోగింది!", "start": 18.8, "end": 23.6, "reaction_after": "pola_adiripola"},
+        ],
+    },
+]
+
+REACTION_CLIPS = [
+    {
+        "id": "pola_adiripola",
+        "label": "పోలా? అదిరిపోలా!",
+        "caption": "Pola? Adiri Pola!",
+        "audio_url": "/static/audio/reactions/pola_adiripola.mp3",
+    },
+    {
+        "id": "sunnithamaina_bhasha",
+        "label": "🙏 దేవుడా! ఇంత సున్నితమైన భాష!",
+        "caption": "Devuda! Intha sunnithamaina bhasha ekkada nerchukunnavu babu!",
+        "audio_url": "/static/audio/reactions/sunnithamaina_bhasha.mp3",
+    },
+    {
+        "id": "dont_mess_fire",
+        "label": "🔥 Don't Mess With The Fire!",
+        "caption": "When fire fires the fire, fire will be fire! I am fire, I am fine!",
+        "audio_url": "/static/audio/reactions/dont_mess_fire.mp3",
+    },
+    {
+        "id": "urukamma_dhu",
+        "label": "నువ్వు ఊరుకమ్మా!",
+        "caption": "Nuvvu urukamma!",
+        "audio_url": "/static/audio/reactions/urukamma_dhu.mp3",
+    },
+    {
+        "id": "arey_rey_entra_idi",
+        "label": "అరెరేరే ఏంట్రా ఇది!",
+        "caption": "Arey rey rey entra idi!",
+        "audio_url": "/static/audio/reactions/arey_rey_entra_idi.mp3",
+    },
+    {
+        "id": "inkoka_saari_anu",
+        "label": "ఇంకోసారి అను!",
+        "caption": "Inkoka saari anu!",
+        "audio_url": "/static/audio/reactions/inkoka_saari_anu.mp3",
+    },
+]
+
+STORY_TELUGU_LOCALIZATIONS = {
+    "pip-and-the-lost-acorn": {
+        "title": "పిప్ మరియు బంగారు బాదం",
+        "subtitle": "పంచుకోవడం మరియు సహనం గురించి అందమైన కథ",
+        "moral": "స్నేహితులతో పంచుకున్న దయ ఎప్పుడూ అద్భుతమైన ఆనందాన్ని ఇస్తుంది.",
+        "pages": [
+            {
+                "heading": "విస్పరింగ్ వుడ్స్‌లో సూర్యోదయం",
+                "text": "ఉదయం ఎండ మెరిసే వేళ, చిన్న పిప్ ఎలుగుబంటి తన ఎర్రటి కండువా కట్టుకొని బుట్టతో అడవికి బయలుదేరాడు.",
+                "reaction_after": "pola_adiripola",
+            },
+            {
+                "heading": "మెరిసే నిధి!",
+                "text": "పెద్ద ఓక్ చెట్టు దగ్గర గడ్డిలో మెరిసిపోతున్న బంగారు బాదం కాయ కనిపించింది! ఇంతలో పొదలో నుండి ఏడుపు వినిపించింది.",
+                "reaction_after": "arey_rey_entra_idi",
+            },
+            {
+                "heading": "క్లోవర్ కుందేలు బాధ",
+                "text": "'నా చెల్లెలి టీ కోసం దాచిన బంగారు బాదం ఎటో దొర్లిపోయింది!' అని క్లోవర్ బాధపడింది. పిప్ నవ్వుతూ దాన్ని తిరిగి ఇచ్చేశాడు.",
+                "reaction_after": "sunnithamaina_bhasha",
+            },
+            {
+                "heading": "ఇద్దరు ఆనంద స్నేహితులు",
+                "text": "క్లోవర్ చెవులు ఆనందంతో పైకి లేచాయి! ఇద్దరూ చెట్టు నీడలో వేడి బెర్రీ టీ తాగుతూ నవ్వుకున్నారు.",
+                "reaction_after": "inkoka_saari_anu",
+            },
+        ],
+    },
+    "hootie-counts-the-stars": {
+        "title": "హూటీ నక్షత్రాల లెక్క",
+        "subtitle": "ఆకాశంలో నక్షత్రాలతో సరదా రాత్రి సాహసం",
+        "moral": "ఆసక్తితో చూస్తే పెద్ద ఆకాశం కూడా ఎంతో స్నేహంగా కనిపిస్తుంది.",
+        "pages": [
+            {
+                "heading": "చందమామ మేల్కొన్న వేళ",
+                "text": "సాయంత్రం హూటీ గుడ్లగూబ తన గుండ్రటి కళ్ళద్దాలు పెట్టుకొని నక్షత్రాల పుస్తకం తెరిచింది.",
+                "reaction_after": "pola_adiripola",
+            },
+            {
+                "heading": "ఒకటి, రెండు, మూడు...",
+                "text": "'ఒక వెలిగే నక్షత్రం కొండపైన!' అని లెక్కపెడుతుండగా ఫ్లిక్కర్ మిణుగురు పురుగు జుయ్‌మని ఎగురుతూ వచ్చింది.",
+                "reaction_after": "urukamma_dhu",
+            },
+            {
+                "heading": "ఆకాశంలో చిత్రాలు",
+                "text": "నక్షత్రాలను చుక్కల్లా కలిపితే వెండి చెంచా, పతంగి కనిపించాయని ఫ్లిక్కర్ చూపించింది!",
+                "reaction_after": "arey_rey_entra_idi",
+            },
+            {
+                "heading": "తీపి కలలు",
+                "text": "పది నక్షత్రాలు లెక్కపెట్టాక అడవి మొత్తం నిద్రలోకి జారుకుంది. హూటీ సంతోషంగా విశ్రాంతి తీసుకుంది.",
+                "reaction_after": "inkoka_saari_anu",
+            },
+        ],
+    },
+}

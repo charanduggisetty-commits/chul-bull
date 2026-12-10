@@ -306,9 +306,125 @@ window.ChulBullArt = (() => {
       sprout: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M32 50 V28" stroke="${P.ink}" stroke-width="2.5"/><ellipse cx="22" cy="26" rx="10" ry="6" transform="rotate(-24 22 26)" fill="${P.sage}" stroke="${P.ink}" stroke-width="2"/><ellipse cx="42" cy="24" rx="10" ry="6" transform="rotate(24 42 24)" fill="${P.sage}" stroke="${P.ink}" stroke-width="2"/></svg>`,
       bee: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><ellipse cx="26" cy="22" rx="7" ry="10" fill="${P.white}" stroke="${P.ink}" stroke-width="1.8"/><ellipse cx="38" cy="22" rx="7" ry="10" fill="${P.white}" stroke="${P.ink}" stroke-width="1.8"/><ellipse cx="32" cy="36" rx="14" ry="10" fill="${P.gold}" stroke="${P.ink}" stroke-width="2"/><line x1="28" y1="27" x2="28" y2="45" stroke="${P.ink}" stroke-width="2.5"/><line x1="36" y1="27" x2="36" y2="45" stroke="${P.ink}" stroke-width="2.5"/></svg>`,
       butterfly: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><ellipse cx="21" cy="28" rx="11" ry="13" fill="${P.rose}" stroke="${P.ink}" stroke-width="2"/><ellipse cx="43" cy="28" rx="11" ry="13" fill="${P.rose}" stroke="${P.ink}" stroke-width="2"/><ellipse cx="23" cy="43" rx="8" ry="8" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/><ellipse cx="41" cy="43" rx="8" ry="8" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/><rect x="30" y="20" width="4" height="28" rx="2" fill="${P.ink}"/></svg>`,
+      music: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><circle cx="22" cy="44" r="7" fill="${P.rose}" stroke="${P.ink}" stroke-width="2"/><circle cx="44" cy="40" r="7" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/><path d="M29 44 V18 L51 14 V40" fill="none" stroke="${P.ink}" stroke-width="2.6" stroke-linecap="round"/><line x1="29" y1="24" x2="51" y2="20" stroke="${P.gold}" stroke-width="2.5"/></svg>`,
+      elephant: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><circle cx="20" cy="30" r="10" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/><circle cx="36" cy="32" r="14" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/><path d="M46 34 Q54 36 52 46 Q50 50 45 48" fill="none" stroke="${P.sky}" stroke-width="6" stroke-linecap="round"/><path d="M46 34 Q54 36 52 46 Q50 50 45 48" fill="none" stroke="${P.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="28" r="2.2" fill="${P.ink}"/></svg>`,
+      ocean: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="10" fill="${P.sky}" opacity="0.45" stroke="${P.ink}" stroke-width="2"/><path d="M12 34 Q22 26 32 34 T52 34" fill="none" stroke="${P.ink}" stroke-width="2.4"/><path d="M12 43 Q22 36 32 43 T52 43" fill="none" stroke="${P.gold}" stroke-width="2.2"/></svg>`,
+      pyramid: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><polygon points="32,12 10,48 54,48" fill="${P.gold}" stroke="${P.ink}" stroke-width="2.2"/><line x1="32" y1="12" x2="38" y2="48" stroke="${P.ink}" stroke-width="1.8"/></svg>`,
+      water: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M32 12 C44 28, 48 40, 32 50 C16 40, 20 28, 32 12 Z" fill="${P.sky}" stroke="${P.ink}" stroke-width="2.2"/><circle cx="28" cy="36" r="2.5" fill="${P.white}"/></svg>`,
+      magnet: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M18 18 V34 A14 14 0 0 0 46 34 V18" fill="none" stroke="${P.rose}" stroke-width="9" stroke-linecap="butt"/><path d="M18 18 V34 A14 14 0 0 0 46 34 V18" fill="none" stroke="${P.ink}" stroke-width="2"/><rect x="13" y="14" width="10" height="8" fill="${P.cream}" stroke="${P.ink}" stroke-width="1.8"/><rect x="41" y="14" width="10" height="8" fill="${P.sky}" stroke="${P.ink}" stroke-width="1.8"/></svg>`,
+      pine: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><polygon points="32,10 16,32 48,32" fill="${P.sage}" stroke="${P.ink}" stroke-width="2"/><polygon points="32,22 14,44 50,44" fill="${P.sage}" stroke="${P.ink}" stroke-width="2"/><rect x="28" y="44" width="8" height="10" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/></svg>`,
+      tree: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="27" y="34" width="10" height="18" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/><circle cx="32" cy="24" r="15" fill="${P.sage}" stroke="${P.ink}" stroke-width="2"/></svg>`,
+      biscuits: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><circle cx="26" cy="34" r="12" fill="${P.gold}" stroke="${P.ink}" stroke-width="2"/><circle cx="40" cy="36" r="11" fill="${P.cream}" stroke="${P.ink}" stroke-width="2"/><circle cx="24" cy="32" r="1.8" fill="${P.ink}"/><circle cx="30" cy="37" r="1.8" fill="${P.ink}"/></svg>`,
+      ribbon: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M12 24 Q32 14 52 24 L46 42 Q32 34 18 42 Z" fill="${P.rose}" stroke="${P.ink}" stroke-width="2"/></svg>`,
+      clock: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="${P.cream}" stroke="${P.ink}" stroke-width="2.2"/><line x1="32" y1="32" x2="32" y2="20" stroke="${P.ink}" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="32" x2="42" y2="34" stroke="${P.gold}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      lantern: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="20" y="18" width="24" height="30" rx="6" fill="${P.gold}" opacity="0.5" stroke="${P.ink}" stroke-width="2"/><rect x="18" y="14" width="28" height="6" rx="3" fill="${P.brown}" stroke="${P.ink}" stroke-width="1.8"/><rect x="18" y="46" width="28" height="6" rx="3" fill="${P.brown}" stroke="${P.ink}" stroke-width="1.8"/><circle cx="32" cy="33" r="5" fill="${P.cream}"/></svg>`,
+      car: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M12 36 L18 22 H42 L50 36 H54 V46 H10 V36 Z" fill="${P.rose}" stroke="${P.ink}" stroke-width="2.2"/><rect x="21" y="25" width="9" height="9" rx="2" fill="${P.sky}" stroke="${P.ink}" stroke-width="1.5"/><rect x="33" y="25" width="10" height="9" rx="2" fill="${P.sky}" stroke="${P.ink}" stroke-width="1.5"/><circle cx="20" cy="46" r="6" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/><circle cx="44" cy="46" r="6" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/><circle cx="20" cy="46" r="2.2" fill="${P.cream}"/><circle cx="44" cy="46" r="2.2" fill="${P.cream}"/></svg>`,
+      bike: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><circle cx="18" cy="42" r="10" fill="none" stroke="${P.ink}" stroke-width="2.6"/><circle cx="46" cy="42" r="10" fill="none" stroke="${P.ink}" stroke-width="2.6"/><circle cx="18" cy="42" r="3" fill="${P.gold}"/><circle cx="46" cy="42" r="3" fill="${P.gold}"/><path d="M18 42 L28 28 H40 L46 42 M28 28 L33 42 H18 M38 24 H44" fill="none" stroke="${P.sky}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="25" y1="24" x2="31" y2="24" stroke="${P.rose}" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+      toy_train: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="10" y="26" width="38" height="18" rx="4" fill="${P.sky}" stroke="${P.ink}" stroke-width="2.2"/><rect x="34" y="16" width="14" height="14" rx="3" fill="${P.gold}" stroke="${P.ink}" stroke-width="2"/><rect x="14" y="18" width="6" height="8" fill="${P.rose}" stroke="${P.ink}" stroke-width="1.8"/><circle cx="19" cy="46" r="5" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/><circle cx="32" cy="46" r="5" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/><circle cx="44" cy="46" r="5" fill="${P.brown}" stroke="${P.ink}" stroke-width="2"/></svg>`,
+      stars: `<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M26 14 L29 22 L37 23 L31 28 L32 36 L26 32 L20 36 L21 28 L15 23 L23 22 Z" fill="${P.gold}" stroke="${P.ink}" stroke-width="1.8"/><path d="M44 30 L46 35 L51 36 L47 39 L48 44 L44 41 L40 44 L41 39 L37 36 L42 35 Z" fill="${P.sky}" stroke="${P.ink}" stroke-width="1.6"/></svg>`,
       star: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M32 10 L38.5 23.5 L53.5 25.5 L42.5 36 L45.2 51 L32 43.8 L18.8 51 L21.5 36 L10.5 25.5 L25.5 23.5 Z" fill="${P.gold}" stroke="${P.ink}" stroke-width="2.2"/></svg>`,
     };
     return map[name] || map.star;
+  }
+
+  function talkingTomSvg(mood = "happy", isTalking = false) {
+    const mouthHtml = isTalking
+      ? `<ellipse cx="60" cy="77" rx="8" ry="6.5" fill="${P.rose}" stroke="${P.ink}" stroke-width="2.2"/>
+         <ellipse cx="60" cy="79" rx="4.5" ry="3" fill="#FFFFFF"/>`
+      : mood === "laugh"
+      ? `<path d="M51 74 Q60 85 69 74 Z" fill="${P.rose}" stroke="${P.ink}" stroke-width="2.2"/>`
+      : `<path d="M53 75 Q60 81 67 75" fill="none" stroke="${P.ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+
+    return `
+      <svg viewBox="0 0 120 124" width="120" height="124" aria-label="Talking Tom friendly cartoon cat">
+        <!-- Wagging tail -->
+        <path d="M84 102 Q108 98 104 78" fill="none" stroke="#8FA3B8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M84 102 Q108 98 104 78" fill="none" stroke="${P.ink}" stroke-width="2" stroke-linecap="round"/>
+        <!-- Body -->
+        <ellipse cx="60" cy="100" rx="28" ry="20" fill="#9BB0C4" stroke="${P.ink}" stroke-width="2.4"/>
+        <ellipse cx="60" cy="103" rx="16" ry="13" fill="${P.cream}"/>
+        <!-- Bowtie -->
+        <polygon points="48,88 60,93 48,98" fill="${P.rose}" stroke="${P.ink}" stroke-width="1.8"/>
+        <polygon points="72,88 60,93 72,98" fill="${P.rose}" stroke="${P.ink}" stroke-width="1.8"/>
+        <circle cx="60" cy="93" r="3.5" fill="${P.gold}" stroke="${P.ink}" stroke-width="1.6"/>
+        <!-- Ears -->
+        <polygon points="28,46 30,16 50,34" fill="#9BB0C4" stroke="${P.ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="32,41 33,23 45,35" fill="${P.rose}"/>
+        <polygon points="92,46 90,16 70,34" fill="#9BB0C4" stroke="${P.ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="88,41 87,23 75,35" fill="${P.rose}"/>
+        <!-- Cat Head -->
+        <ellipse cx="60" cy="58" rx="32" ry="28" fill="#9BB0C4" stroke="${P.ink}" stroke-width="2.4"/>
+        <!-- Muzzle -->
+        <ellipse cx="60" cy="69" rx="17" ry="12" fill="${P.cream}" stroke="${P.ink}" stroke-width="1.6"/>
+        <!-- Big green/gold eyes -->
+        <ellipse cx="47" cy="51" rx="7.5" ry="9" fill="#FFFFFF" stroke="${P.ink}" stroke-width="2"/>
+        <ellipse cx="73" cy="51" rx="7.5" ry="9" fill="#FFFFFF" stroke="${P.ink}" stroke-width="2"/>
+        <circle cx="48" cy="51" r="4.2" fill="${P.sage}"/>
+        <circle cx="72" cy="51" r="4.2" fill="${P.sage}"/>
+        <circle cx="48" cy="51" r="2.2" fill="${P.ink}"/>
+        <circle cx="72" cy="51" r="2.2" fill="${P.ink}"/>
+        <circle cx="50" cy="48.5" r="1.4" fill="#FFFFFF"/>
+        <circle cx="74" cy="48.5" r="1.4" fill="#FFFFFF"/>
+        <!-- Nose & Whiskers -->
+        <polygon points="60,61 55,66 65,66" fill="${P.rose}" stroke="${P.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="25" y1="62" x2="43" y2="65" stroke="${P.ink}" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="24" y1="70" x2="42" y2="70" stroke="${P.ink}" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="95" y1="62" x2="77" y2="65" stroke="${P.ink}" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="96" y1="70" x2="78" y2="70" stroke="${P.ink}" stroke-width="1.8" stroke-linecap="round"/>
+        ${mouthHtml}
+      </svg>`;
+  }
+
+  function toysBackdrop() {
+    return `
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- Cute Toy Car (top-left) -->
+        <g transform="translate(55, 190) rotate(-8)">
+          <path d="M12 42 L22 20 H58 L70 42 H78 V58 H6 V42 Z" fill="${P.rose}" stroke="${P.ink}" stroke-width="2.5"/>
+          <rect x="26" y="24" width="13" height="13" rx="3" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/>
+          <rect x="43" y="24" width="14" height="13" rx="3" fill="${P.sky}" stroke="${P.ink}" stroke-width="2"/>
+          <circle cx="24" cy="58" r="9" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.4"/>
+          <circle cx="58" cy="58" r="9" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.4"/>
+        </g>
+        <!-- Cute Toy Bike (top-right) -->
+        <g transform="translate(1275, 210) rotate(7)">
+          <circle cx="20" cy="48" r="14" fill="none" stroke="${P.ink}" stroke-width="3.2"/>
+          <circle cx="62" cy="48" r="14" fill="none" stroke="${P.ink}" stroke-width="3.2"/>
+          <path d="M20 48 L36 26 H54 L62 48 M36 26 L44 48 H20 M52 20 H60" fill="none" stroke="${P.sky}" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="31" y1="22" x2="40" y2="22" stroke="${P.gold}" stroke-width="3.8" stroke-linecap="round"/>
+        </g>
+        <!-- Colourful Toy Blocks (mid-left) -->
+        <g transform="translate(46, 515) rotate(6)">
+          <rect x="0" y="34" width="34" height="34" rx="6" fill="${P.gold}" stroke="${P.ink}" stroke-width="2.4"/>
+          <rect x="38" y="34" width="34" height="34" rx="6" fill="${P.sage}" stroke="${P.ink}" stroke-width="2.4"/>
+          <rect x="19" y="0" width="34" height="34" rx="6" fill="${P.sky}" stroke="${P.ink}" stroke-width="2.4"/>
+          <text x="17" y="57" text-anchor="middle" font-size="18" font-weight="800" fill="${P.ink}">A</text>
+          <text x="55" y="57" text-anchor="middle" font-size="18" font-weight="800" fill="${P.ink}">B</text>
+          <text x="36" y="23" text-anchor="middle" font-size="18" font-weight="800" fill="${P.ink}">C</text>
+        </g>
+        <!-- Toy Train (mid-right) -->
+        <g transform="translate(1250, 520) rotate(-6)">
+          <rect x="8" y="24" width="58" height="28" rx="6" fill="${P.sky}" stroke="${P.ink}" stroke-width="2.5"/>
+          <rect x="44" y="8" width="22" height="22" rx="4" fill="${P.gold}" stroke="${P.ink}" stroke-width="2.4"/>
+          <rect x="14" y="10" width="10" height="14" fill="${P.rose}" stroke="${P.ink}" stroke-width="2"/>
+          <circle cx="20" cy="56" r="8" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.2"/>
+          <circle cx="40" cy="56" r="8" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.2"/>
+          <circle cx="58" cy="56" r="8" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.2"/>
+        </g>
+        <!-- Flying Kite (bottom-left) -->
+        <g transform="translate(95, 740) rotate(-14)">
+          <polygon points="28,0 56,28 28,64 0,28" fill="${P.rose}" stroke="${P.ink}" stroke-width="2.4"/>
+          <line x1="28" y1="0" x2="28" y2="64" stroke="${P.gold}" stroke-width="2"/>
+          <line x1="0" y1="28" x2="56" y2="28" stroke="${P.gold}" stroke-width="2"/>
+          <path d="M28 64 Q36 82 22 96" fill="none" stroke="${P.ink}" stroke-width="2"/>
+        </g>
+        <!-- Toy Scooter / Car (bottom-right) -->
+        <g transform="translate(1285, 745) rotate(8)">
+          <path d="M10 38 L20 18 H52 L64 38 H72 V52 H6 V38 Z" fill="${P.sage}" stroke="${P.ink}" stroke-width="2.5"/>
+          <circle cx="22" cy="52" r="8.5" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.2"/>
+          <circle cx="54" cy="52" r="8.5" fill="${P.brown}" stroke="${P.ink}" stroke-width="2.2"/>
+        </g>
+      </svg>`;
   }
 
   return {
@@ -320,5 +436,7 @@ window.ChulBullArt = (() => {
     mascotFace,
     storyScene,
     iconBadge,
+    talkingTomSvg,
+    toysBackdrop,
   };
 })();

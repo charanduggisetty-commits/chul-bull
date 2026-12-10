@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS explorer_profile (
     nickname TEXT NOT NULL DEFAULT 'Little Explorer',
     age_level TEXT NOT NULL DEFAULT 'explorers',
     language TEXT NOT NULL DEFAULT 'en',
+    theme_mode TEXT NOT NULL DEFAULT 'day',
     sound_enabled INTEGER NOT NULL DEFAULT 1,
     calm_motion INTEGER NOT NULL DEFAULT 0,
     large_text INTEGER NOT NULL DEFAULT 0,
@@ -61,4 +62,11 @@ CREATE TABLE IF NOT EXISTS earned_badges (
     description TEXT NOT NULL,
     icon TEXT NOT NULL,
     earned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+    ip_address TEXT PRIMARY KEY,
+    failed_count INTEGER NOT NULL DEFAULT 0,
+    window_start INTEGER NOT NULL DEFAULT 0,
+    locked_until INTEGER NOT NULL DEFAULT 0
 );
